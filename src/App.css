@@ -1,0 +1,212 @@
+/* Base reset-ish */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0f172a;             /* slate-900 */
+  --panel: #111827;          /* gray-900 */
+  --border: #1f2937;         /* gray-800 */
+  --text: #e5e7eb;           /* gray-200 */
+  --muted: #9ca3af;          /* gray-400 */
+  --primary: #4f46e5;        /* indigo-600 */
+  --primary-700: #4338ca;    /* indigo-700 */
+  --accent: #22c55e;         /* green-500 */
+  --danger: #ef4444;         /* red-500 */
+  --today: #0ea5e9;          /* sky-500 */
+}
+
+html,
+body,
+#root {
+  height: 90%;
+  background: radial-gradient(1200px circle at 10% 10%, #0b1226 0%, var(--bg) 60%);
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+}
+
+.page {
+  max-width: 960px;
+  margin: 32px auto;
+  padding: 24px;
+}
+
+.page-header h1 {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.page-header .sub {
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+
+/* Calendar section */
+.calendar {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.month-label {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* Weekday row */
+.weekday-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.weekday {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding: 6px 0;
+}
+
+/* Calendar grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.cell {
+  min-height: 64px;
+  border-radius: 10px;
+}
+
+.cell.empty {
+  background: transparent;
+  border: 1px dashed rgba(255, 255, 255, 0.06);
+}
+
+.cell.day {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--border);
+  color: var(--text);
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 10px;
+  cursor: pointer;
+  transition: transform 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.cell.day:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
+}
+
+.cell.day.selected {
+  outline: 2px solid var(--primary);
+  border-color: var(--primary-700);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.25);
+}
+
+.cell.day.today {
+  border-color: var(--today);
+}
+
+.number {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+/* Dot to indicate there are events on a day */
+.event-dot {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
+}
+
+.cell.day.has-events .number {
+  color: #d1fae5; /* emerald-100 tint */
+}
+
+/* Events panel */
+.events-panel {
+  margin-top: 18px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.events-header h3 {
+  margin: 0 0 12px;
+}
+
+.hint,
+.no-events {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.events-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.event-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+}
+
+.event-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.event-desc {
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.event-date {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+  .page {
+    padding: 16px;
+    margin: 16px auto;
+  }
+
+  .grid .cell {
+    min-height: 54px;
+  }
+
+  .weekday {
+    font-size: 0.8rem;
+  }
+}
